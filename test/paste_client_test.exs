@@ -61,4 +61,18 @@ defmodule PasteClientTest do
   test "fetch/2 reports a missing paste" do
     assert PasteClient.fetch(serve(404, ""), "abc") == {:error, :not_found}
   end
+
+  test "delete/2 deletes the paste" do
+    url = serve(204, "")
+
+    assert PasteClient.delete(url, "abc") == :ok
+    assert_received {:request, :DELETE, "/pastes/abc"}
+  end
+
+  test "delete/2 reports a missing paste" do
+    url = serve(404, "")
+
+    assert PasteClient.delete(url, "abc") == {:error, :not_found}
+    assert_received {:request, :DELETE, "/pastes/abc"}
+  end
 end

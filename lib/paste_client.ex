@@ -26,6 +26,15 @@ defmodule PasteClient do
     end
   end
 
+  @doc "Deletes the paste `id`."
+  @spec delete(String.t(), String.t()) :: :ok | {:error, :not_found | term()}
+  def delete(base_url, id) do
+    case send_request(:delete, {url(base_url, "/pastes/" <> id), []}) do
+      {:ok, 204, _body} -> :ok
+      other -> error(other)
+    end
+  end
+
   defp url(base_url, path), do: String.to_charlist(base_url <> path)
 
   defp send_request(method, request) do
